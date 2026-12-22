@@ -1,5 +1,7 @@
 # Fieldguide · FortiGate comparison and sizing
 
+**[Open Fieldguide in your browser](https://mortalp0.github.io/firewall-fieldguide/)** · Spanish interface · No installation required
+
 I built this tool while working in cybersecurity pre-sales. A question that comes up early in a conversation is whether an appliance can handle the expected traffic with security services enabled. Looking up raw firewall speed alone leaves that question open. Fieldguide puts NGFW and Threat Protection figures next to interface and session limits so I can shortlist models and explain what still needs checking.
 
 ![Spanish catalog with performance filters](docs/catalog.png)
