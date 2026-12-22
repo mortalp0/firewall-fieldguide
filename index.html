@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg"><title>Fieldguide · Comparador FortiGate</title>
+<link rel="stylesheet" href="styles.css"></head><body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand">
+<div><strong>◫ Fieldguide</strong><small>Firewall sizing · MP</small></div>
+  </div>
+  <div><div class="nav-label">Navegación</div><nav class="nav">
+    <button class="active" data-view="catalog"><span class="ico">▤</span>Catálogo de equipos</button>
+    <button data-view="compare"><span class="ico">⇄</span>Comparador técnico</button>
+    <button data-view="sizing"><span class="ico">◈</span>Dimensionamiento</button>
+    <button data-view="docs"><span class="ico">↗</span>Documentación oficial</button>
+  </nav></div>
+  <div class="sidebar-foot">MANUEL E. PABÓN<br>Proyecto independiente</div>
+</aside>
+<main class="main">
+  <div class="topbar"><div class="crumb">FIELDGUIDE / REDES / <strong id="crumb">CATÁLOGO</strong></div>
+    <div class="prefs"><button id="compact" aria-pressed="false">Compacto</button><button id="dark" aria-pressed="false">Modo oscuro</button></div></div>
+  <div class="content">
+    <section id="view-catalog">
+      <div class="page-head"><div><div class="eyebrow">FortiGate · Product Matrix · Dic 2026</div><h1>Catálogo de equipos</h1><p>Referencia independiente. Firewall en UDP de 1518/512/64 bytes. Consulta las especificaciones y selecciona hasta tres equipos para compararlos.</p></div></div>
+      <div class="panel">
+        <div class="toolbar"><input class="field" id="search" aria-label="Buscar equipos" placeholder="Buscar modelo, interfaz, throughput…"><select class="field" id="form-filter" aria-label="Formato físico"><option value="">Todos los formatos</option></select><select class="field" id="sort" aria-label="Ordenar equipos"><option value="asc">NGFW: menor a mayor</option><option value="desc">NGFW: mayor a menor</option><option value="fwAsc">Firewall: menor a mayor</option><option value="fwDesc">Firewall: mayor a menor</option><option value="alpha">Modelo: A–Z</option></select></div>
+        <div class="limits"><label>NGFW mínimo (Mbps)<input class="field" type="number" min="0" step="any" placeholder="Todos" id="min-ng"></label><label>Threat Protection mínimo (Mbps)<input class="field" type="number" min="0" step="any" placeholder="Todos" id="min-tp"></label></div>
+        <div class="results"><span id="count" role="status"></span><button id="reset" type="button">Limpiar filtros</button></div>
+        <div class="catalog" id="catalog"></div>
+      </div>
+    </section>
+    <section id="view-sizing" class="hidden">
+
+<div class="page-head"><div><h1>Dimensionamiento preliminar</h1>
+<p>Introduce tu propio consumo simultáneo. El entorno solo identifica el escenario. Incluye únicamente enlaces activos.</p></div></div>
+<form id="scenario" class="panel">
+<label>Entorno<select class="field" id="site"><option>Sucursal</option><option>Campus</option><option>Centro de datos</option></select></label>
+<label>Usuarios simultáneos<input class="field" id="users" required type="number" min="1" value="100"></label>
+<label>Mbps por usuario<input class="field" id="rate" required type="number" min="0.001" step="any" value="5"></label>
+<label>WAN en Mbps (separa con +)<input class="field" required id="wan" value="500+500"></label>
+<label>Margen adicional (%)<input class="field" id="margin" required type="number" min="0" step="any" value="20"></label>
+<button class="btn primary">Calcular</button></form>
+<div id="estimate" role="status"></div>
+<p>Ejemplo editable. Se aplica el margen al tráfico de usuarios y se exige esa capacidad en NGFW y Threat Protection. Comprueba puertos, tráfico interno, TLS, VPN, sesiones y redundancia antes de elegir.</p></section>
+<section id="view-compare" class="hidden">
+      <div class="page-head"><div><div class="eyebrow">Selección de equipos</div><h1>Comparador técnico</h1><p>Compara hasta tres modelos. Selecciona al menos dos para filtrar las diferencias.</p></div></div>
+      <div class="panel"><div class="panel-head"><div><h2>Modelos seleccionados</h2><p>Los espacios vacíos pueden permanecer sin selección.</p></div><button class="btn" id="clear-compare">Limpiar selección</button></div>
+        <div class="compare-select" id="compare-selects"></div>
+      </div>
+      <div class="panel"><div class="panel-head"><div><h2>Comparación de especificaciones</h2><p>Las filas marcadas con ≠ indican valores distintos.</p></div></div><div class="diffbar"><span id="diff-count" role="status"></span><label><input type="checkbox" id="diff-only"> Solo diferencias</label></div><p class="hint" hidden id="pan">Desplaza la tabla horizontalmente para ver los demás equipos.</p>
+      <div class="compare-table-wrap" role="region" aria-label="Especificaciones por equipo" tabindex="0" id="compare-table"></div></div>
+          </section>
+    <section id="view-docs" class="hidden">
+      <div class="page-head"><div><div class="eyebrow">Recursos técnicos</div><h1>Documentación oficial</h1><p>Enlaces externos a recursos de Fortinet. Se requiere conexión a internet para abrirlos.</p></div></div>
+      <div class="doc-search"><input class="field" type="search" id="doc-query" aria-label="Buscar por modelo o documento" placeholder="Buscar por modelo o documento"><span id="doc-total" role="status"></span></div>
+      <div class="docs-list" id="docs-list"></div>
+    </section>
+
+<footer class="footer">Manuel Eduardo Pabón Rodrigo · Proyecto independiente sin afiliación, patrocinio ni aprobación de Fortinet. Valores de laboratorio, sujetos a configuración.</footer>
+</div></main></div>
+<script src="devices.js"></script><dialog id="viewer" aria-labelledby="hw-title">
+<form method="dialog"><button class="btn" autofocus>Cerrar ×</button></form>
+<div class="eyebrow">Hardware · Esquema interactivo</div><h2 id="hw-title"></h2>
+<div class="faces"><button class="btn" data-face="front">Frontal</button><button class="btn" data-face="rear">Posterior</button><button class="btn" data-zoom="-0.5" aria-label="Reducir">−</button><button class="btn" data-zoom="0.5" aria-label="Ampliar">+</button></div>
+<div id="diagram" role="group" aria-label="Componentes del equipo"></div>
+<p id="part" role="status"></p>
+<p>Selecciona un conector para ver sus detalles. Usa + para ampliar y desplázate por el panel. Distribución de referencia sin escala. Verifica la variante y el cableado en la documentación oficial.</p>
+<div id="hw-links"></div></dialog>
+<script src="hardware.js"></script><script src="app.js"></script></body></html>
