@@ -1,52 +1,36 @@
-# Fieldguide · FortiGate comparison and sizing
+# Fieldguide · Catálogo interactivo de equipos FortiGate
 
-**[Open Fieldguide in your browser](https://mortalp0.github.io/firewall-fieldguide/)** · Spanish interface · No installation required
+**[Abrir el catálogo](https://mortalp0.github.io/firewall-fieldguide/)** · En español · Sin instalación
 
-I built this tool while working in cybersecurity pre-sales. A question that comes up early in a conversation is whether an appliance can handle the expected traffic with security services enabled. Looking up raw firewall speed alone leaves that question open. Fieldguide puts NGFW and Threat Protection figures next to interface and session limits so I can shortlist models and explain what still needs checking.
+## Por qué lo desarrollé
 
-![Spanish catalog with performance filters](docs/catalog.png)
+La idea surgió de mi trabajo en preventa en **SOLIDEM**. Cuando preparábamos una cotización de firewalls, parte del dimensionamiento consistía en revisar qué modelos FortiGate se ajustaban a las necesidades del cliente. Si teníamos dos o tres equipos en mente, terminábamos con la matriz de productos en una pestaña, varias fichas técnicas abiertas y, a veces, una guía de hardware solo para confirmar qué puertos tenía cada modelo.
 
-## Run locally
+Lo que más me hacía perder tiempo era volver a encontrar un dato que ya había visto. Por ejemplo, después de revisar el rendimiento NGFW de un equipo, cambiaba de pestaña para consultar las interfaces de otro y tenía que regresar al primer PDF para comparar ambos. Para la siguiente cotización, tocaba repetir la búsqueda o recurrir a los archivos que había guardado.
 
-Download the folder and open index.html in a modern browser. The Spanish interface works offline. Only manufacturer links require internet access. Alternatively, run `python -m http.server 8000 --bind 127.0.0.1` inside this directory and open http://127.0.0.1:8000/. Relative paths support static hosting under a GitHub Pages project path. No build or account is required.
+Por eso decidí reunir la información que más consultaba en una sola página. Quería abrir el catálogo, ubicar los modelos y revisar sus especificaciones en el mismo lugar. Cuando necesito validar un dato con el fabricante, la tarjeta del equipo me lleva directamente a su ficha oficial, sin tener que buscarla de nuevo en el sitio de Fortinet ni guardar una copia por cada modelo.
 
-## Try a comparison
+## Cómo consultarlo
 
-Set the NGFW minimum to 2500 Mbps. Search for 90G, add it to the comparison and choose 120G and 200G in the remaining slots. Toggle “Solo diferencias” to hide identical values. Check the port types before assuming an existing uplink can be reused.
+1. Busca un modelo, por ejemplo **90G**, o filtra la galería por formato físico, NGFW y Threat Protection. Los filtros de rendimiento se expresan en Mbps.
+2. Revisa las tarjetas para contrastar rendimiento, sesiones concurrentes e interfaces. Usa **Compacto** para ver más información en pantalla.
+3. Selecciona **Ver hardware** para explorar los paneles frontal y posterior. Puedes ampliar el esquema y seleccionar un conector para ver sus detalles.
+4. Abre **Ficha PDF** para consultar la documentación del modelo o **Matriz oficial** para revisar la gama de productos.
 
-![Three appliances compared in dark mode](docs/compare.png)
+## Consulta local
 
-## Explore hardware
+Descarga el repositorio, descomprime la carpeta y abre `index.html` en un navegador moderno. Conserva juntos los archivos de la carpeta. La galería y los diagramas funcionan sin conexión. Los enlaces del fabricante requieren internet.
 
-Choose **Ver hardware** on any card. Switch between **Frontal** and **Posterior**, then select a component with a click or Tab and Enter. For example, compare the shared WAN media on the 90G with the dedicated FortiLink slots on the 200G. Press Escape to return to the catalog.
+## Datos y alcance
 
-![Numbered interactive hardware panel for the 200G](docs/hardware.png)
+La galería reúne 27 familias de equipos a partir de la [Fortinet Product Matrix](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/Fortinet_Product_Matrix.pdf). Las cifras corresponden a pruebas de laboratorio. Para una cotización, confirma la variante exacta, los puertos y las condiciones de prueba en la documentación vigente. Los esquemas son ilustrativos y la selección final queda a criterio del especialista.
 
-hardware.js draws numbered connectors locally in panel order. Use + and − to zoom and scroll within the panel. Select an individual connector to inspect its medium and, on modular systems, its slot. The diagrams cover selected components of the base FG configurations. Open the linked guide for installation.
+El proyecto usa HTML, CSS y JavaScript sin dependencias externas. **devices.js** contiene los datos, **app.js** gestiona la galería y sus filtros, y **hardware.js** dibuja los paneles interactivos. Solo las preferencias de visualización se guardan en el navegador.
 
-## Estimate a site's traffic
+## Autor y licencia
 
-In “Dimensionamiento”, enter simultaneous users, Mbps per user, active WAN rates separated by + and a percentage allowance. The example gives 100 × 5 × 1.20 = 600 Mbps. Both NGFW and Threat Protection must reach that threshold. The first three matches appear in ascending NGFW order. Site type labels the estimate and has no hidden multiplier.
+[Manuel Eduardo Pabón Rodrigo](https://github.com/mortalp0) · Ingeniero biomédico y consultor de ventas técnicas.
 
-The WAN check compares the same target with the sum of active links. It assumes traffic can be distributed across links. Exclude standby circuits. A single flow may still be limited by one circuit. Replace example inputs with measured demand. Validate traffic direction, east-west load, TLS inspection, VPN, session churn, port availability, HA failover and growth separately.
+Proyecto personal inspirado en mi experiencia profesional. Adapté esta edición para mi portafolio con apoyo de inteligencia artificial. Fortinet y FortiGate son marcas de Fortinet, Inc. Este proyecto es independiente y carece de afiliación, patrocinio o aprobación de Fortinet.
 
-## Implementation
-
-- index.html and styles.css define responsive views, compact layout and light/dark themes.
-- devices.js provides a local snapshot of 27 model families as a classic script for file-based use.
-- app.js normalizes units, filters records, renders comparison rows and calculates estimates using browser APIs. Only display preferences use local storage.
-- docs/ holds screenshots and [source notes](docs/sources.md). icon.svg is the tab icon.
-
-Data comes from the [Fortinet Product Matrix](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/Fortinet_Product_Matrix.pdf). The catalog covers selected families. Lab results depend on test conditions and do not guarantee production throughput. Future work includes automated snapshot comparisons, individual SKU validation and a failover scenario.
-
-## Author
-
-[Manuel Eduardo Pabón Rodrigo](https://www.linkedin.com/in/mpabonr/) · [GitHub](https://github.com/mortalp0)
-
-Biomedical engineer working in technical sales. I designed the original lookup, comparison and sizing workflow based on my pre-sales experience. This portfolio edition was adapted with AI assistance.
-
-Independent project. Fortinet and FortiGate are trademarks of Fortinet, Inc. This project is unaffiliated with Fortinet and has no vendor sponsorship or endorsement. Estimates are preliminary and require professional validation.
-
-## License
-
-The project is available under the [MIT License](LICENSE). Third-party trademarks and linked manufacturer documents remain subject to their respective terms.
+El código se distribuye bajo la [licencia MIT](LICENSE). Las marcas y los documentos enlazados conservan sus respectivos términos de uso.
