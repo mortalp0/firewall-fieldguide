@@ -4,7 +4,7 @@
 
 ## Por qué lo desarrollé
 
-La idea surgió de mi trabajo en preventa en **SOLIDEM**. Cuando preparábamos una cotización de firewalls, parte del dimensionamiento consistía en revisar qué modelos FortiGate se ajustaban a las necesidades del cliente. Si teníamos dos o tres equipos en mente, terminábamos con la matriz de productos en una pestaña, varias fichas técnicas abiertas y, a veces, una guía de hardware solo para confirmar qué puertos tenía cada modelo.
+La idea surgió de mi trabajo en preventa en **Solidem**. Cuando preparábamos una cotización de firewalls, parte del dimensionamiento consistía en revisar qué modelos FortiGate se ajustaban a las necesidades del cliente. Si teníamos dos o tres equipos en mente, terminábamos con la matriz de productos en una pestaña, varias fichas técnicas abiertas y, a veces, una guía de hardware solo para confirmar qué puertos tenía cada modelo.
 
 Lo que más me hacía perder tiempo era volver a encontrar un dato que ya había visto. Por ejemplo, después de revisar el rendimiento NGFW de un equipo, cambiaba de pestaña para consultar las interfaces de otro y tenía que regresar al primer PDF para comparar ambos. Para la siguiente cotización, tocaba repetir la búsqueda o recurrir a los archivos que había guardado.
 
