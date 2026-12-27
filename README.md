@@ -1,6 +1,6 @@
-# Fieldguide · Catálogo interactivo de equipos FortiGate
+# Fieldguide · Catálogo y comparador de equipos FortiGate
 
-**[Abrir el catálogo](https://mortalp0.github.io/firewall-fieldguide/)** · En español · Sin instalación
+**[Abrir el catálogo](https://mortalp0.github.io/firewall-fieldguide/)** · **[Descargar HTML portable](https://github.com/mortalp0/firewall-fieldguide/raw/refs/heads/main/index.html)** · Sin instalación
 
 ## Por qué lo desarrollé
 
@@ -17,15 +17,19 @@ Por eso decidí reunir la información que más consultaba en una sola página. 
 3. Selecciona **Ver hardware** para explorar los paneles frontal y posterior. Puedes ampliar el esquema y seleccionar un conector para ver sus detalles.
 4. Abre **Ficha PDF** para consultar la documentación del modelo o **Matriz oficial** para revisar la gama de productos.
 
+## Comparar equipos
+
+Selecciona **Añadir al comparador** en una tarjeta o abre **Comparador técnico**. Elige hasta tres modelos distintos, por ejemplo 90G, 120G y 200G. Activa **Solo diferencias** para ocultar las características que coinciden. Puedes regresar al catálogo sin perder la selección o usar **Limpiar selección** para empezar de nuevo.
+
 ## Consulta local
 
-Descarga el repositorio, descomprime la carpeta y abre `index.html` en un navegador moderno. Conserva juntos los archivos de la carpeta. La galería y los diagramas funcionan sin conexión. Los enlaces del fabricante requieren internet.
+Pulsa **Descargar HTML ↓** en el catálogo para guardar **Fieldguide.html** o descarga **index.html** desde el enlace superior. Abre el archivo con doble clic. Puedes renombrarlo, copiarlo a una memoria USB o compartirlo tal cual. La galería, los filtros, los diagramas y el comparador funcionan sin conexión. Solo las fichas, guías y la matriz del fabricante requieren internet.
 
 ## Datos y alcance
 
 La galería reúne 27 familias de equipos a partir de la [Fortinet Product Matrix](https://www.fortinet.com/content/dam/fortinet/assets/data-sheets/Fortinet_Product_Matrix.pdf). Las cifras corresponden a pruebas de laboratorio. Para una cotización, confirma la variante exacta, los puertos y las condiciones de prueba en la documentación vigente. Los esquemas son ilustrativos y la selección final queda a criterio del especialista.
 
-El proyecto usa HTML, CSS y JavaScript sin dependencias externas. **devices.js** contiene los datos, **app.js** gestiona la galería y sus filtros, y **hardware.js** dibuja los paneles interactivos. Solo las preferencias de visualización se guardan en el navegador.
+El archivo **index.html** integra los datos, el icono, los estilos y el JavaScript. No requiere servidor, instalación ni archivos adicionales. Solo las preferencias de visualización se guardan en el navegador.
 
 ## Autor y licencia
 
